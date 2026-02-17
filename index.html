@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Езикови Приключения – Български Език 3. клас</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --sky:    #06B6D4;
+  --sky2:   #0EA5E9;
+  --sun:    #FBBF24;
+  --sun2:   #F59E0B;
+  --grass:  #22C55E;
+  --grass2: #16A34A;
+  --purple: #A855F7;
+  --purple2:#7C3AED;
+  --rose:   #F43F5E;
+  --rose2:  #E11D48;
+  --orange: #F97316;
+  --mint:   #10B981;
+  --ink:    #1E1B4B;
+  --white:  #FFFFFF;
+  --card:   #F0F9FF;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, #0EA5E9 0%, #38BDF8 40%, #7DD3FC 70%, #BAE6FD 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── CLOUDS ── */
+.cloud {
+  position: fixed;
+  background: white;
+  border-radius: 50px;
+  opacity: .85;
+  pointer-events: none;
+  z-index: 0;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.c1 { width:120px; height:40px; top:8%; left:-30px; animation: drift 18s linear infinite; }
+.c1::before { width:60px; height:60px; top:-30px; left:15px; }
+.c1::after  { width:40px; height:40px; top:-20px; left:50px; }
+.c2 { width:90px; height:30px; top:20%; left:-20px; animation: drift 24s linear infinite 6s; }
+.c2::before { width:45px; height:45px; top:-25px; left:10px; }
+.c2::after  { width:30px; height:30px; top:-15px; left:40px; }
+.c3 { width:100px; height:35px; top:5%; right:-20px; animation: driftR 20s linear infinite 3s; }
+.c3::before { width:50px; height:50px; top:-28px; left:12px; }
+.c3::after  { width:35px; height:35px; top:-18px; left:45px; }
+@keyframes drift  { from{transform:translateX(-150px)} to{transform:translateX(110vw)} }
+@keyframes driftR { from{transform:translateX(150px)}  to{transform:translateX(-110vw)} }
+
+/* Stars bg */
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: rgba(255,255,255,.6);
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+@keyframes twinkle { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.4)} }
+
+/* ── WRAPPER ── */
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ══════════════════════════════
+   START SCREEN
+══════════════════════════════ */
+#screen-start {
+  text-align: center;
+  padding-top: 30px;
+}
+.game-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(32px,7vw,56px);
+  color: var(--white);
+  text-shadow: 0 4px 0 rgba(0,0,0,.2), 0 8px 20px rgba(0,0,0,.15);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.game-logo span { color: var(--sun); display: block; font-size: .6em; letter-spacing: 2px; }
+.hero-emoji { font-size: 100px; display: block; margin: 20px auto; animation: bounce 2s infinite; filter: drop-shadow(0 8px 12px rgba(0,0,0,.2)); }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+.start-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin: 20px auto;
+  max-width: 480px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.15);
+}
+.start-card h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--purple2);
+  margin-bottom: 16px;
+}
+.name-inp {
+  width: 100%;
+  border: 3px solid #E0E7FF;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  text-align: center;
+  transition: border-color .2s;
+  background: #F5F3FF;
+  margin-bottom: 20px;
+}
+.name-inp:focus { border-color: var(--purple); }
+
+.topic-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.tpill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.btn-start {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  padding: 14px 48px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple2) 100%);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #5B21B6, 0 10px 20px rgba(124,58,237,.4);
+  transition: transform .1s, box-shadow .1s;
+  letter-spacing: .5px;
+}
+.btn-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #5B21B6; }
+.btn-start:hover  { filter: brightness(1.05); }
+
+/* ══════════════════════════════
+   HUD (during game)
+══════════════════════════════ */
+.hud {
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  flex-wrap: wrap;
+}
+.hud-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px;
+  color: var(--purple2);
+  flex: 1;
+}
+.hud-level {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  background: var(--sun);
+  color: var(--ink);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.hearts { display: flex; gap: 4px; }
+.heart { font-size: 22px; transition: transform .2s; }
+.heart.lost { filter: grayscale(1); opacity: .4; }
+.hud-score {
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  color: var(--purple2);
+}
+.hud-score span { color: var(--orange); font-size: 22px; }
+
+/* Progress track */
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #E0E7FF;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--grass) 0%, var(--sky) 100%);
+  border-radius: 20px;
+  transition: width .5s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ══════════════════════════════
+   QUESTION CARD
+══════════════════════════════ */
+#screen-game { animation: fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.q-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.14);
+  animation: slideUp .35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(30px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+.q-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.q-type-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94A3B8;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.q-text {
+  font-size: clamp(17px,3vw,22px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 22px;
+  text-align: center;
+}
+.q-text em { color: var(--purple2); font-style: normal; }
+
+/* Answer Options */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.opt-btn {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 3px solid #E0E7FF;
+  background: #F5F3FF;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .15s;
+  text-align: center;
+  line-height: 1.3;
+}
+.opt-btn:hover { border-color: var(--purple); background: #EDE9FE; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124,58,237,.2); }
+.opt-btn.correct { background: #DCFCE7; border-color: var(--grass2); color: var(--grass2); animation: pop .3s ease; }
+.opt-btn.wrong   { background: #FFE4E6; border-color: var(--rose2);  color: var(--rose2);  animation: wiggle .4s ease; }
+.opt-btn.reveal  { background: #DCFCE7; border-color: var(--grass2); color: var(--grass2); }
+.opt-btn:disabled { cursor: default; }
+@keyframes pop    { 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} }
+@keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-3deg)} 75%{transform:rotate(3deg)} }
+
+/* Fill-in */
+.fill-wrap {
+  display: flex; gap: 10px; align-items: center;
+  justify-content: center; flex-wrap: wrap;
+}
+.fill-inp {
+  border: 3px solid #C4B5FD;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  color: var(--ink);
+  background: #F5F3FF;
+  transition: border-color .2s;
+  min-width: 120px;
+}
+.fill-inp:focus { border-color: var(--purple); }
+.fill-inp.correct { background: #DCFCE7; border-color: var(--grass2); }
+.fill-inp.wrong   { background: #FFE4E6; border-color: var(--rose2); }
+
+/* Feedback banner */
+.feedback {
+  margin-top: 18px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  display: none;
+  animation: fadeIn .2s ease;
+}
+.feedback.show { display: block; }
+.feedback.ok  { background: #DCFCE7; color: var(--grass2); border: 2px solid var(--grass2); }
+.feedback.bad { background: #FFE4E6; color: var(--rose2);  border: 2px solid var(--rose2); }
+
+/* Next btn */
+.btn-next {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--sky) 0%, var(--sky2) 100%);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #0284C7, 0 8px 16px rgba(14,165,233,.3);
+  transition: transform .1s, box-shadow .1s;
+  display: none;
+  letter-spacing: .5px;
+}
+.btn-next.show { display: block; }
+.btn-next:active { transform: translateY(3px); box-shadow: 0 2px 0 #0284C7; }
+.btn-next:hover { filter: brightness(1.05); }
+
+/* Submit for fill-in */
+.btn-submit {
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple2) 100%);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5B21B6;
+  transition: transform .1s, box-shadow .1s;
+  margin-top: 14px;
+  display: block;
+  width: 100%;
+  letter-spacing: .5px;
+}
+.btn-submit:active { transform: translateY(3px); box-shadow: 0 1px 0 #5B21B6; }
+
+/* Mini-game: Sort letters */
+.sort-wrap { text-align: center; }
+.sort-letters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px 0; }
+.letter-chip {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple2) 100%);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5B21B6;
+  transition: transform .1s;
+  user-select: none;
+}
+.letter-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 #5B21B6; }
+.letter-chip.placed { opacity: .3; pointer-events: none; }
+.answer-slots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 52px; margin: 8px 0 14px; }
+.slot {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  border: 3px dashed #C4B5FD;
+  background: #F5F3FF;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--purple2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.slot.filled { border-style: solid; border-color: var(--purple2); background: #EDE9FE; }
+.slot.correct-s { background: #DCFCE7; border-color: var(--grass2); color: var(--grass2); }
+.slot.wrong-s   { background: #FFE4E6; border-color: var(--rose2);  color: var(--rose2); }
+
+/* ══════════════════════════════
+   LEVEL UP SCREEN
+══════════════════════════════ */
+#screen-levelup {
+  text-align: center;
+  padding: 40px 20px;
+}
+.levelup-emoji { font-size: 80px; animation: spin .6s ease; display: block; margin: 0 auto 16px; }
+@keyframes spin { from{transform:rotate(-15deg)scale(.5)} to{transform:rotate(5deg)scale(1)} }
+.levelup-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 44px;
+  color: var(--sun);
+  text-shadow: 0 4px 0 rgba(0,0,0,.15);
+  margin-bottom: 8px;
+}
+.levelup-sub {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 28px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.btn-continue {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  padding: 14px 48px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--sun) 0%, var(--sun2) 100%);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #D97706, 0 10px 20px rgba(251,191,36,.4);
+  transition: transform .1s, box-shadow .1s;
+}
+.btn-continue:active { transform: translateY(4px); box-shadow: 0 2px 0 #D97706; }
+
+/* ══════════════════════════════
+   GAME OVER / WIN SCREEN
+══════════════════════════════ */
+#screen-end {
+  text-align: center;
+  padding: 30px 20px;
+}
+.end-card {
+  background: white;
+  border-radius: 28px;
+  padding: 36px 32px;
+  max-width: 460px;
+  margin: 0 auto;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+}
+.end-emoji { font-size: 80px; display: block; margin-bottom: 14px; animation: bounce 2s infinite; }
+.end-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+.end-stars { font-size: 44px; margin: 12px 0; letter-spacing: 6px; animation: pop .5s .2s both; }
+.end-score {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px;
+  color: var(--purple2);
+  margin-bottom: 6px;
+}
+.end-msg { font-size: 16px; color: #64748B; margin-bottom: 24px; font-weight: 600; }
+.end-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--purple3, #EDE9FE);
+  color: var(--purple2);
+}
+.btn-replay {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  padding: 14px 40px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--grass) 0%, var(--mint) 100%);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #15803D;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn-replay:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803D; }
+
+/* ── PARTICLES ── */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  border-radius: 50%;
+  animation: burst 1s ease-out forwards;
+}
+@keyframes burst { 0%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-150px) scale(0);opacity:0} }
+
+/* ── STREAK ── */
+.streak-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  font-family: 'Fredoka One', cursive;
+  font-size: 52px;
+  color: var(--sun);
+  text-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 30px rgba(251,191,36,.6);
+  pointer-events: none;
+  z-index: 998;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), opacity .5s;
+  white-space: nowrap;
+}
+.streak-banner.pop { transform: translate(-50%,-50%) scale(1); }
+
+@media(max-width:500px){
+  .options{grid-template-columns:1fr;}
+  .q-text{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── ATMOSPHERE ── -->
+<div class="stars" id="stars"></div>
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="streak-banner" id="streak"></div>
+
+<div class="wrap">
+
+<!-- ══════════ START SCREEN ══════════ -->
+<div class="screen active" id="screen-start">
+  <div class="game-logo">
+    Езикови<br>Приключения
+    <span>Български Език · 3. клас</span>
+  </div>
+  <span class="hero-emoji">🦁</span>
+
+  <div class="start-card">
+    <h2>🎮 Как се играе?</h2>
+    <p style="font-size:14px;color:#64748B;margin-bottom:18px;line-height:1.6">
+      Отговаряй на въпроси, трупай точки и преминавай нива!<br>
+      Имаш <strong>3 сърца ❤️❤️❤️</strong> — пазете ги!
+    </p>
+    <div class="topic-pills">
+      <span class="tpill" style="background:#EDE9FE;color:#7C3AED">🔊 Звукове</span>
+      <span class="tpill" style="background:#DCFCE7;color:#15803D">🌿 Корен</span>
+      <span class="tpill" style="background:#FEF9C3;color:#92400E">🧩 Представки</span>
+      <span class="tpill" style="background:#DBEAFE;color:#1D4ED8">📚 Части на речта</span>
+      <span class="tpill" style="background:#FFE4E6;color:#BE123C">✏️ Правопис</span>
+      <span class="tpill" style="background:#F0FDF4;color:#166534">⭐ Степенуване</span>
+    </div>
+    <input class="name-inp" id="player-name" type="text" placeholder="Въведи своето име..." maxlength="20">
+    <button class="btn-start" onclick="startGame()">🚀 ИГРАЙ!</button>
+  </div>
+</div>
+
+<!-- ══════════ GAME SCREEN ══════════ -->
+<div class="screen" id="screen-game">
+  <div class="hud">
+    <div class="hud-name" id="hud-name">👤 Играч</div>
+    <div class="hud-level" id="hud-level">Ниво 1</div>
+    <div class="hearts" id="hearts">
+      <span class="heart">❤️</span>
+      <span class="heart">❤️</span>
+      <span class="heart">❤️</span>
+    </div>
+    <div class="hud-score">⭐ <span id="hud-score">0</span></div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <div id="q-area"></div>
+</div>
+
+<!-- ══════════ LEVEL UP SCREEN ══════════ -->
+<div class="screen" id="screen-levelup">
+  <span class="levelup-emoji" id="lu-emoji">🏆</span>
+  <div class="levelup-title" id="lu-title">БРАВО!</div>
+  <div class="levelup-sub" id="lu-sub">Преминаваш на следващото ниво!</div>
+  <button class="btn-continue" onclick="nextLevel()">➡️ ПРОДЪЛЖИ</button>
+</div>
+
+<!-- ══════════ END SCREEN ══════════ -->
+<div class="screen" id="screen-end">
+  <div class="end-card">
+    <span class="end-emoji" id="end-emoji">🎉</span>
+    <div class="end-title" id="end-title">Браво!</div>
+    <div class="end-stars" id="end-stars">⭐⭐⭐</div>
+    <div class="end-score" id="end-score">0 точки</div>
+    <div class="end-msg"  id="end-msg">Отличен резултат!</div>
+    <div class="end-badges" id="end-badges"></div>
+    <button class="btn-replay" onclick="replayGame()">🔄 ИГРАЙ ОТНОВО</button>
+  </div>
+</div>
+
+</div><!-- wrap -->
+
+<script>
+/* ═══════════════════════════════════════════════
+   STARS
+═══════════════════════════════════════════════ */
+(function(){
+  const s=document.getElementById('stars');
+  for(let i=0;i<18;i++){
+    const el=document.createElement('div');
+    el.className='star';
+    el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;width:${4+Math.random()*5}px;height:${4+Math.random()*5}px`;
+    s.appendChild(el);
+  }
+})();
+
+/* ═══════════════════════════════════════════════
+   QUESTION BANK  — 40 questions across topics
+═══════════════════════════════════════════════ */
+const ALL_Q = [
+
+  /* ── ГЛАСНИ И СЪГЛАСНИ ── */
+  { topic:'🔊 Звукове', color:'#EDE9FE', tc:'#7C3AED',
+    type:'choice', q:'Колко гласни звука има в Българския език?',
+    opts:['5','6','7','4'], ans:1,
+    explain:'В Българския език има 6 гласни: а, е, и, о, у, ъ.' },
+
+  { topic:'🔊 Звукове', color:'#EDE9FE', tc:'#7C3AED',
+    type:'choice', q:'Кой от тези звукове е ГЛАСЕН?',
+    opts:['С','Т','Ъ','М'], ans:2,
+    explain:'„Ъ" е гласен звук. Гласните са: а, е, и, о, у, ъ.' },
+
+  { topic:'🔊 Звукове', color:'#EDE9FE', tc:'#7C3AED',
+    type:'choice', q:'В думата „КНИГА" колко гласни звука има?',
+    opts:['1','2','3','4'], ans:1,
+    explain:'К-Н-И-Г-А → „и" и „а" — 2 гласни звука.' },
+
+  { topic:'🔊 Звукове', color:'#EDE9FE', tc:'#7C3AED',
+    type:'choice', q:'Коя дума НЕ съдържа звука „Ъ"?',
+    opts:['ъгъл','сън','баба','гъба'], ans:2,
+    explain:'„Баба" съдържа само звука „а" — в нея няма „ъ".' },
+
+  /* ── КОРЕН И СРОДНИ ДУМИ ── */
+  { topic:'🌿 Корен', color:'#DCFCE7', tc:'#15803D',
+    type:'choice', q:'Кои думи са СРОДНИ с „гора"?',
+    opts:['горя, горска, горещо','горски, горица, горчив','горещ, горе, горски','горско, гора, горица'], ans:3,
+    explain:'Сродните думи имат общ корен „гор-" и свързано значение.' },
+
+  { topic:'🌿 Корен', color:'#DCFCE7', tc:'#15803D',
+    type:'choice', q:'Кой е коренът на думата „рибар"?',
+    opts:['риб-','рибар-','-ар','ри-'], ans:0,
+    explain:'Коренът е „риб-". Рибар, рибица, рибен — всички имат „риб-".' },
+
+  { topic:'🌿 Корен', color:'#DCFCE7', tc:'#15803D',
+    type:'choice', q:'Коя дума НЕ е сродна с „вода"?',
+    opts:['водопад','водица','воден','водач'], ans:3,
+    explain:'„Водач" идва от „водя" (водя хора), а не от „вода". Различно значение!' },
+
+  { topic:'🌿 Корен', color:'#DCFCE7', tc:'#15803D',
+    type:'fill', q:'Напиши корена на думата „снежинка":',
+    blanks:['снег'], hint:'снег-овалеж, снеж-инка...',
+    explain:'Коренът е „снег" (или „снеж-"). Снег, снежен, снежинка.' },
+
+  /* ── ПРЕДСТАВКИ ── */
+  { topic:'🧩 Представки', color:'#FEF9C3', tc:'#92400E',
+    type:'choice', q:'Каква е представката в думата „подписвам"?',
+    opts:['под-','по-','-пис-','под-пис-'], ans:0,
+    explain:'Представката е „под-". Тя стои пред корена.' },
+
+  { topic:'🧩 Представки', color:'#FEF9C3', tc:'#92400E',
+    type:'choice', q:'Коя от следните думи съдържа представка „из-"?',
+    opts:['ищец','изтича','изглед','и двете: изтича и изглед'], ans:3,
+    explain:'„Изтича" и „изглед" — и двете думи имат представка „из-".' },
+
+  { topic:'🧩 Представки', color:'#FEF9C3', tc:'#92400E',
+    type:'choice', q:'Добави правилната представка: „___ разказва история"',
+    opts:['раз-казва','из-казва','за-казва','под-казва'], ans:0,
+    explain:'„Разказва" е правилната дума. Представката „раз-" придава смисъл на действието.' },
+
+  { topic:'🧩 Представки', color:'#FEF9C3', tc:'#92400E',
+    type:'choice', q:'Представката „над-" означава:',
+    opts:['под нещо','над нещо / по-горе','без нещо','отдалечаване'], ans:1,
+    explain:'„Над-" означава нещо, което е отгоре или по-горе: надписвам, надхвърлям.' },
+
+  /* ── ПРЕДСТАВКИ С- И ОТ- ── */
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Кое е правилното изписване?',
+    opts:['збира','събира','зъбира','зибира'], ans:1,
+    explain:'Правилно: „събира". Представката е „с-" (не „з-").' },
+
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Как се проверява правописът на думата „тр_ва" (а или ъ)?',
+    opts:['Трева → пишем „е"','Питаме кога е тихо','Заменяме с друга форма','Тревата → пишем „а"'], ans:0,
+    explain:'Сродната дума „трева" (с ударение) показва, че пишем „е" → трева.' },
+
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Коя дума е написана ГРЕШНО?',
+    opts:['сладко','лесно','радосно','вестник'], ans:2,
+    explain:'Грешно е „радосно". Правилно: „радостно" — пишем „ст" защото „радост".' },
+
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'fill', q:'Напиши правилно: зъб → много _____',
+    blanks:['зъби'], hint:'Правилото за ъ→и при множествено число',
+    explain:'„Зъб" → „зъби". Сродната форма „зъби" доказва правописа.' },
+
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Намери сродна дума за „гр_дина" (а или ъ):',
+    opts:['грядина','градинар → пишем „а"','гридина','грудина'], ans:1,
+    explain:'„Градинар" има ударено „а" → пишем „градина" с „а".' },
+
+  /* ── ЧАСТИ НА РЕЧТА ── */
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Коя дума е СЪЩЕСТВИТЕЛНО ИМЕ?',
+    opts:['бяга','висок','книга','бързо'], ans:2,
+    explain:'„Книга" е съществително — назовава предмет. Пита се: КАКВО? или КОЙ?' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Коя дума е ГЛАГОЛ?',
+    opts:['цветя','скача','зелен','дърво'], ans:1,
+    explain:'„Скача" е глагол — обозначава действие. Пита се: КАКВО ПРАВИ?' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Коя дума е ПРИЛАГАТЕЛНО ИМЕ в изречението: „Намерих малко коте."?',
+    opts:['намерих','коте','малко','и трите'], ans:2,
+    explain:'„Малко" е прилагателно — описва котето. Пита се: КАКВО (какъв, каква, какви)?' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Кое е ЛИЧНОТО МЕСТОИМЕНИЕ в изречението: „Тя чете книга."?',
+    opts:['чете','книга','тя','и двете'], ans:2,
+    explain:'„Тя" е лично местоимение — замества съществително (имената).' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'„Ние" е местоимение от:',
+    opts:['1. лице, ед.ч.','2. лице, мн.ч.','1. лице, мн.ч.','3. лице, ед.ч.'], ans:2,
+    explain:'„Ние" = 1. лице (говорителят + още хора), множествено число.' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Кое местоимение заменя „момичето" (3. л., ед.ч.)?',
+    opts:['той','тя','те','ние'], ans:1,
+    explain:'„Момиче" е от женски род → заменяме с „тя".' },
+
+  /* ── ГЛАГОЛЪТ СЪМ ── */
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Попълни: „Ние ___ приятели."',
+    opts:['съм','си','сме','са'], ans:2,
+    explain:'„Ние" изисква формата „сме": Ние сме приятели.' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'fill', q:'Попълни правилната форма: „Ти ___ умен."',
+    blanks:['си'], hint:'2. лице, ед.ч. на глагола „съм"',
+    explain:'„Ти" → „си". Аз съм, ти си, той е, ние сме, вие сте, те са.' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'Глаголът „рисуват" е в:',
+    opts:['1. лице, ед.ч.','2. лице, ед.ч.','3. лице, мн.ч.','1. лице, мн.ч.'], ans:2,
+    explain:'„Рисуват" → те рисуват = 3. лице, множествено число.' },
+
+  /* ── ПРИЛАГАТЕЛНИ / СТЕПЕНУВАНЕ ── */
+  { topic:'⭐ Степенуване', color:'#F0FDF4', tc:'#166534',
+    type:'choice', q:'Коя е СРАВНИТЕЛНАТА степен на „умен"?',
+    opts:['умен','най-умен','по-умен','много умен'], ans:2,
+    explain:'Сравнителна степен: по-умен (по-висок, по-бърз). Превъзходна: най-умен.' },
+
+  { topic:'⭐ Степенуване', color:'#F0FDF4', tc:'#166534',
+    type:'choice', q:'Кое е правилното изписване на превъзходната степен?',
+    opts:['нaй умен','най умен','най-умен','Най-умен'], ans:2,
+    explain:'Превъзходната степен се пише с тире: най-умен, най-висок.' },
+
+  { topic:'⭐ Степенуване', color:'#F0FDF4', tc:'#166534',
+    type:'choice', q:'Кое прилагателно е написано в положителна степен?',
+    opts:['по-весел','най-весел','весел','весел-весел'], ans:2,
+    explain:'„Весел" е положителна степен — нито по-, нито най-.' },
+
+  { topic:'⭐ Степенуване', color:'#F0FDF4', tc:'#166534',
+    type:'fill', q:'Напиши сравнителната степен на „бърз":',
+    blanks:['по-бърз'], hint:'Добавяме „по-" пред прилагателното',
+    explain:'Сравнителна степен: по-бърз. Превъзходна: най-бърз.' },
+
+  /* ── -Н- / -НН- ── */
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Как се пише: „ценн_ картина" или „цен_ картина"?',
+    opts:['цена картина','ценна картина','ценска картина','ценева картина'], ans:1,
+    explain:'„Ценна" се пише с две „н". Прилагателното идва от „цена" + наставката „-н-".' },
+
+  { topic:'✏️ Правопис', color:'#FFE4E6', tc:'#BE123C',
+    type:'choice', q:'Коя форма е ПРАВИЛНА: „кожна чанта" или „кожена чанта"?',
+    opts:['кожна чанта','кожена чанта','коженна чанта','кожна'], ans:1,
+    explain:'„Кожена" е правилно — чанта от кожа. Пишем с едно „н": кожена.' },
+
+  /* ── ПРЕНОСНО ЗНАЧЕНИЕ ── */
+  { topic:'🌟 Преносно', color:'#FDF4FF', tc:'#A855F7',
+    type:'choice', q:'Коя употреба е в ПРЕНОСНО значение на „злато"?',
+    opts:['„Намери злато в реката."','„Ти си злато, дете мое!"','„Направи го от злато."','„Олимпийска медал от злато."'], ans:1,
+    explain:'„Ти си злато" = ти си чудесен. Преносното значение предава качество, не буквалния метал.' },
+
+  { topic:'🌟 Преносно', color:'#FDF4FF', tc:'#A855F7',
+    type:'choice', q:'„Очите му горят от радост." — думата „горят" е:',
+    opts:['в пряко значение','в преносно значение','глагол за движение','съществително'], ans:1,
+    explain:'Очите не горят буквално — „горят" = блестят, сияят. Преносно значение!' },
+
+  { topic:'🌟 Преносно', color:'#FDF4FF', tc:'#A855F7',
+    type:'choice', q:'В кое изречение думата „камък" е в ПРЯКО значение?',
+    opts:['„Той е камък, не помага."','„Хвърли камъка в морето."','„Сърцето му е камък."','„Думите му бяха камъни."'], ans:1,
+    explain:'„Хвърли камъка" — буквален предмет. В другите изречения „камък" е метафора.' },
+
+  /* ── АНАЛИЗ НА ИЗРЕЧЕНИЕ ── */
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'В изречението „Малкото момиче бързо изтича." прилагателното е:',
+    opts:['момиче','бързо','изтича','малкото'], ans:3,
+    explain:'„Малкото" е прилагателно — описва момичето.' },
+
+  { topic:'📚 Части на речта', color:'#DBEAFE', tc:'#1D4ED8',
+    type:'choice', q:'В „Малкото момиче изтича в зелената градина." глаголът е:',
+    opts:['малкото','зелената','изтича','момиче'], ans:2,
+    explain:'„Изтича" е глагол — показва действие.' },
+
+  { topic:'🧩 Представки', color:'#FEF9C3', tc:'#92400E',
+    type:'choice', q:'В думата „изтича" представката е:',
+    opts:['из-','ти-','-ча','из-ти-'], ans:0,
+    explain:'„Из-" е представката. Тя стои преди корена „-тич-".' },
+
+  /* ── БОНУС ── */
+  { topic:'🏆 Бонус', color:'#FFF7ED', tc:'#EA580C',
+    type:'choice', q:'Кое изречение е написано ПРАВИЛНО?',
+    opts:['аз съм в клас трети.','Аз съм в трети клас.','Аз сьм в трети клас.','аз Съм в трети Клас.'], ans:1,
+    explain:'„Аз съм в трети клас." — главна буква в началото, точка в края, правилен правопис.' },
+
+  { topic:'🏆 Бонус', color:'#FFF7ED', tc:'#EA580C',
+    type:'choice', q:'Кое твърдение е ВЯРНО за сродните думи?',
+    opts:['Имат еднакъв брой срички','Имат общ корен и свързано значение','Рими се помежду си','Имат еднаква дължина'], ans:1,
+    explain:'Сродните думи имат ОБЩ КОРЕН и СВЪРЗАНО ЗНАЧЕНИЕ: гора, горски, горица.' },
+
+  { topic:'🏆 Бонус', color:'#FFF7ED', tc:'#EA580C',
+    type:'choice', q:'Колко степени на сравнение има прилагателното?',
+    opts:['2','3','4','5'], ans:1,
+    explain:'Три степени: положителна (умен), сравнителна (по-умен), превъзходна (най-умен).' },
+];
+
+/* ═══════════════════════════════════════════════
+   LEVELS  — 4 levels, 10 questions each
+═══════════════════════════════════════════════ */
+const LEVELS = [
+  { name:'Ниво 1 – Звукове и Корен',    emoji:'🌱', qs: shuffle(ALL_Q.filter(q=>['🔊 Звукове','🌿 Корен'].includes(q.topic))).slice(0,8) },
+  { name:'Ниво 2 – Представки и Правопис', emoji:'🌿', qs: shuffle(ALL_Q.filter(q=>['🧩 Представки','✏️ Правопис'].includes(q.topic))).slice(0,8) },
+  { name:'Ниво 3 – Части на речта',     emoji:'🌳', qs: shuffle(ALL_Q.filter(q=>['📚 Части на речта'].includes(q.topic))).slice(0,8) },
+  { name:'Ниво 4 – Финална битка',      emoji:'🏆', qs: shuffle(ALL_Q.filter(q=>['⭐ Степенуване','🌟 Преносно','🏆 Бонус'].includes(q.topic))).slice(0,6) },
+];
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+let state = {
+  player: '',
+  level: 0,
+  qIdx: 0,
+  score: 0,
+  lives: 3,
+  streak: 0,
+  maxStreak: 0,
+  totalCorrect: 0,
+  answered: false,
+  earnedBadges: [],
+};
+
+function shuffle(a){ return [...a].sort(()=>Math.random()-.5); }
+
+/* ═══════════════════════════════════════════════
+   START
+═══════════════════════════════════════════════ */
+function startGame(){
+  state.player = document.getElementById('player-name').value.trim() || 'Играч';
+  state.level = 0;
+  state.qIdx = 0;
+  state.score = 0;
+  state.lives = 3;
+  state.streak = 0;
+  state.maxStreak = 0;
+  state.totalCorrect = 0;
+  state.answered = false;
+  state.earnedBadges = [];
+
+  showScreen('screen-game');
+  document.getElementById('hud-name').textContent = '👤 ' + state.player;
+  renderHUD();
+  renderQ();
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER HUD
+═══════════════════════════════════════════════ */
+function renderHUD(){
+  document.getElementById('hud-score').textContent = state.score;
+  document.getElementById('hud-level').textContent = LEVELS[state.level].name.split(' – ')[0];
+  // Hearts
+  const hearts = document.querySelectorAll('.heart');
+  hearts.forEach((h,i)=> h.classList.toggle('lost', i >= state.lives));
+  // Progress
+  const total = LEVELS[state.level].qs.length;
+  const pct = state.qIdx / total * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER QUESTION
+═══════════════════════════════════════════════ */
+function renderQ(){
+  state.answered = false;
+  const lvl = LEVELS[state.level];
+  const q   = lvl.qs[state.qIdx];
+  renderHUD();
+
+  const area = document.getElementById('q-area');
+  area.innerHTML = '';
+
+  const card = document.createElement('div');
+  card.className = 'q-card';
+
+  // Tag
+  const tag = document.createElement('div');
+  tag.className = 'q-tag';
+  tag.style.background = q.color;
+  tag.style.color = q.tc;
+  tag.innerHTML = `${q.topic} &nbsp;·&nbsp; Въпрос ${state.qIdx+1}/${lvl.qs.length}`;
+  card.appendChild(tag);
+
+  // Question text
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = q.q;
+  card.appendChild(qt);
+
+  if(q.type === 'choice'){
+    renderChoices(card, q);
+  } else if(q.type === 'fill'){
+    renderFill(card, q);
+  }
+
+  // Feedback
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  // Next btn
+  const nb = document.createElement('button');
+  nb.className = 'btn-next';
+  nb.id = 'btn-next';
+  nb.textContent = state.qIdx+1 < lvl.qs.length ? '➡️ СЛЕДВАЩ' : '🎉 КРАЙ НА НИВОТО!';
+  nb.onclick = advanceQ;
+  card.appendChild(nb);
+
+  area.appendChild(card);
+}
+
+function renderChoices(card, q){
+  const grid = document.createElement('div');
+  grid.className = 'options';
+  const shuffled = q.opts.map((o,i)=>({o,i})); // keep original indices
+
+  shuffled.forEach(({o,i})=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = o;
+    btn.onclick = () => checkChoice(i, q.ans, btn, grid, q.explain);
+    grid.appendChild(btn);
+  });
+  card.appendChild(grid);
+}
+
+function renderFill(card, q){
+  const wrap = document.createElement('div');
+  wrap.className = 'fill-wrap';
+  const inp = document.createElement('input');
+  inp.className = 'fill-inp';
+  inp.placeholder = q.hint || '...';
+  inp.id = 'fill-inp';
+  inp.onkeydown = e => { if(e.key==='Enter') submitFill(q); };
+  wrap.appendChild(inp);
+  card.appendChild(wrap);
+  const sub = document.createElement('button');
+  sub.className = 'btn-submit';
+  sub.textContent = '✔ ПРОВЕРИ';
+  sub.onclick = () => submitFill(q);
+  card.appendChild(sub);
+  setTimeout(()=>inp.focus(), 100);
+}
+
+/* ═══════════════════════════════════════════════
+   CHECK ANSWERS
+═══════════════════════════════════════════════ */
+function checkChoice(chosen, correct, btn, grid, explain){
+  if(state.answered) return;
+  state.answered = true;
+
+  const ok = chosen === correct;
+  const btns = grid.querySelectorAll('.opt-btn');
+
+  btns.forEach(b => b.disabled = true);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  btns[correct].classList.add(ok ? 'correct' : 'reveal');
+
+  processResult(ok, explain);
+}
+
+function submitFill(q){
+  if(state.answered) return;
+  const inp = document.getElementById('fill-inp');
+  const val = inp.value.trim().toLowerCase();
+  const ans = q.blanks[0].toLowerCase();
+  const ok  = val === ans || ans.includes(val) || val.includes(ans.split('-')[1] || ans);
+  state.answered = true;
+  inp.disabled = true;
+  inp.classList.add(ok ? 'correct' : 'wrong');
+  if(!ok) inp.value = inp.value + ' (правилно: ' + q.blanks[0] + ')';
+  document.querySelector('.btn-submit').style.display = 'none';
+  processResult(ok, q.explain);
+}
+
+function processResult(ok, explain){
+  if(ok){
+    state.score += 10;
+    state.streak++;
+    state.totalCorrect++;
+    state.maxStreak = Math.max(state.maxStreak, state.streak);
+    showFeedback(true, '✅ Браво! +10 точки ' + streakMsg());
+    particles();
+    if(state.streak >= 3) showStreak();
+  } else {
+    state.lives--;
+    state.streak = 0;
+    showFeedback(false, '❌ Грешно! ' + explain);
+    shakeCard();
+    if(state.lives <= 0){
+      setTimeout(gameOver, 1200);
+      return;
+    }
+  }
+  renderHUD();
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function streakMsg(){
+  if(state.streak === 3) return '🔥 3 подред!';
+  if(state.streak === 5) return '⚡ 5 подред! Невероятно!';
+  if(state.streak >= 7) return '🌟 Легенда!';
+  return '';
+}
+
+function showFeedback(ok, msg){
+  const fb = document.getElementById('feedback');
+  fb.textContent = msg;
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+}
+
+function shakeCard(){
+  const card = document.querySelector('.q-card');
+  card.style.animation = 'wiggle .4s ease';
+  setTimeout(()=> card.style.animation = '', 500);
+}
+
+/* ═══════════════════════════════════════════════
+   ADVANCE
+═══════════════════════════════════════════════ */
+function advanceQ(){
+  state.qIdx++;
+  const lvl = LEVELS[state.level];
+  if(state.qIdx >= lvl.qs.length){
+    levelUp();
+  } else {
+    renderQ();
+  }
+}
+
+function levelUp(){
+  if(state.level >= LEVELS.length - 1){
+    gameWin();
+    return;
+  }
+  showScreen('screen-levelup');
+  const lvl = LEVELS[state.level];
+  document.getElementById('lu-emoji').textContent = lvl.emoji;
+  document.getElementById('lu-title').textContent = 'НИВО ' + (state.level+1) + ' ЗАВЪРШЕНО!';
+  document.getElementById('lu-sub').textContent = '⭐ ' + state.score + ' точки · Продължи към ' + LEVELS[state.level+1].name;
+  confetti();
+}
+
+function nextLevel(){
+  state.level++;
+  state.qIdx = 0;
+  showScreen('screen-game');
+  renderQ();
+}
+
+/* ═══════════════════════════════════════════════
+   END STATES
+═══════════════════════════════════════════════ */
+function gameOver(){
+  showScreen('screen-end');
+  document.getElementById('end-emoji').textContent = '😢';
+  document.getElementById('end-title').textContent = 'Край на играта!';
+  document.getElementById('end-stars').textContent = '💔';
+  document.getElementById('end-score').textContent = state.score + ' точки';
+  document.getElementById('end-msg').textContent = 'Не се отказвай! Повтори урока и опитай пак!';
+  buildBadges();
+}
+
+function gameWin(){
+  showScreen('screen-end');
+  const pct = Math.round(state.totalCorrect / (state.level*8+6) * 100);
+  const stars = pct >= 85 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  const msgs = ['🏅 Ти познаваш Българския език като истински учен!','🎯 Много добре! Само малко грешки!','📖 Добре! Повтори урока и ще стане отличник!'];
+  const mi = pct>=85?0:pct>=60?1:2;
+  document.getElementById('end-emoji').textContent = pct>=85?'🦁':'🐯';
+  document.getElementById('end-title').textContent = pct>=85?'ОТЛИЧЕН!':'БРАВО!';
+  document.getElementById('end-stars').textContent = stars;
+  document.getElementById('end-score').textContent = state.score + ' точки · ' + state.totalCorrect + ' верни отговора';
+  document.getElementById('end-msg').textContent = msgs[mi];
+  buildBadges();
+  confetti();
+}
+
+function buildBadges(){
+  const wrap = document.getElementById('end-badges');
+  wrap.innerHTML = '';
+  const all = [];
+  if(state.score >= 50)      all.push('🌟 Събирач на точки');
+  if(state.maxStreak >= 3)   all.push('🔥 ' + state.maxStreak + ' подред!');
+  if(state.totalCorrect >= 20) all.push('🏆 Майстор на езика');
+  if(state.lives === 3)      all.push('💖 Без грешки!');
+  if(state.level >= 2)       all.push('🌿 Непоколебим!');
+  all.forEach(b=>{
+    const el = document.createElement('div');
+    el.className = 'badge';
+    el.textContent = b;
+    wrap.appendChild(el);
+  });
+}
+
+function replayGame(){
+  showScreen('screen-start');
+}
+
+/* ═══════════════════════════════════════════════
+   SCREEN SWITCH
+═══════════════════════════════════════════════ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=> s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════
+   EFFECTS
+═══════════════════════════════════════════════ */
+function particles(){
+  const colors = ['#FBBF24','#A855F7','#22C55E','#F43F5E','#06B6D4','#F97316'];
+  for(let i=0;i<12;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left:${30+Math.random()*40}%;
+      top:${30+Math.random()*30}%;
+      width:${8+Math.random()*10}px;
+      height:${8+Math.random()*10}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*.3}s;
+      animation-duration:${.8+Math.random()*.6}s`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 1200);
+  }
+}
+
+function showStreak(){
+  const el = document.getElementById('streak');
+  const msgs = {3:'🔥 3 подред!', 5:'⚡ 5 подред!', 7:'🌟 7 подред!', 10:'👑 10 подред!'};
+  const s = state.streak;
+  const msg = msgs[s] || (s>10?'🚀 Невероятно!':null);
+  if(!msg) return;
+  el.textContent = msg;
+  el.classList.add('pop');
+  setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>{ el.classList.remove('pop'); el.style.opacity='1'; },500); }, 1200);
+}
+
+function confetti(){
+  const colors = ['#FBBF24','#A855F7','#22C55E','#F43F5E','#06B6D4','#F97316','#fff'];
+  for(let i=0;i<60;i++){
+    const p = document.createElement('div');
+    p.style.cssText = `
+      position:fixed;pointer-events:none;z-index:9999;
+      left:${Math.random()*100}vw;top:-10px;
+      width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation:burst ${1.5+Math.random()*1.5}s ease-in ${Math.random()*.8}s forwards;
+      transform-origin:center`;
+    p.style.animationName = 'cf';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+}
+
+// Add confetti keyframes
+const style = document.createElement('style');
+style.textContent = `@keyframes cf{from{transform:translateY(-20px) rotate(0);opacity:1}to{transform:translateY(105vh) rotate(720deg);opacity:0}}`;
+document.head.appendChild(style);
+
+// Auto-uppercase match inputs
+document.querySelectorAll('.match-in').forEach(el=>{ el.addEventListener('input',()=>el.value=el.value.toUpperCase()); });
+</script>
+</body>
+</html>
